@@ -24,6 +24,7 @@
     "ethers": "^5.7.2",
     "is-buffer": "^2.0.3",
     "json5": "2.2.3",
+    "json-stringify-deterministic": "1.0.12",
     "meow": "9.0.0"
   },
   "keywords": [

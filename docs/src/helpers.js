@@ -1,3 +1,5 @@
+const jsonDeterministicStringify = require("json-stringify-deterministic");
+
 function ready(fn) {
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", fn, { once: true });
@@ -44,7 +46,7 @@ function toPlainString(num) {
 }
 
 function formatJson(value) {
-  return JSON.stringify(value, null, 2);
+  return jsonDeterministicStringify(value, { space: '  ' });
 }
 
 function stringifyBigNumbers(obj) {

@@ -168,6 +168,8 @@ function initSectionCollapsers(sections) {
 module.exports = initSectionCollapsers;
 
 },{}],3:[function(require,module,exports){
+const jsonDeterministicStringify = require("json-stringify-deterministic");
+
 function ready(fn) {
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", fn, { once: true });
@@ -214,7 +216,7 @@ function toPlainString(num) {
 }
 
 function formatJson(value) {
-  return JSON.stringify(value, null, 2);
+  return jsonDeterministicStringify(value, { space: '  ' });
 }
 
 function stringifyBigNumbers(obj) {
@@ -256,7 +258,7 @@ module.exports = {
   updateQueryParams,
 };
 
-},{}],4:[function(require,module,exports){
+},{"json-stringify-deterministic":202}],4:[function(require,module,exports){
 const { BigNumber } = require("@ethersproject/bignumber");
 const { formatUnits, parseUnits } = require("@ethersproject/units");
 const { $, updateQueryParams } = require("./helpers");
@@ -323,7 +325,7 @@ function initJsonParser() {
 
 module.exports = initJsonParser;
 
-},{"./helpers":3,"json5":201}],6:[function(require,module,exports){
+},{"./helpers":3,"json5":204}],6:[function(require,module,exports){
 const { keccak256 } = require("@ethersproject/keccak256");
 const { toUtf8Bytes } = require("@ethersproject/strings");
 const { $ } = require("./helpers");
@@ -8846,7 +8848,7 @@ function encrypt(account, password, options, progressCallback) {
 }
 exports.encrypt = encrypt;
 
-},{"./_version":61,"./utils":66,"@ethersproject/address":33,"@ethersproject/bytes":42,"@ethersproject/hdnode":60,"@ethersproject/keccak256":67,"@ethersproject/logger":69,"@ethersproject/pbkdf2":73,"@ethersproject/properties":75,"@ethersproject/random":97,"@ethersproject/transactions":116,"aes-js":136,"scrypt-js":205}],66:[function(require,module,exports){
+},{"./_version":61,"./utils":66,"@ethersproject/address":33,"@ethersproject/bytes":42,"@ethersproject/hdnode":60,"@ethersproject/keccak256":67,"@ethersproject/logger":69,"@ethersproject/pbkdf2":73,"@ethersproject/properties":75,"@ethersproject/random":97,"@ethersproject/transactions":116,"aes-js":136,"scrypt-js":208}],66:[function(require,module,exports){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.uuidV4 = exports.searchPath = exports.getPassword = exports.zpad = exports.looseArrayify = void 0;
@@ -32096,7 +32098,7 @@ function intFromLE(bytes) {
 utils.intFromLE = intFromLE;
 
 
-},{"bn.js":160,"minimalistic-assert":202,"minimalistic-crypto-utils":203}],160:[function(require,module,exports){
+},{"bn.js":160,"minimalistic-assert":205,"minimalistic-crypto-utils":206}],160:[function(require,module,exports){
 (function (module, exports) {
   'use strict';
 
@@ -42230,7 +42232,7 @@ exports.parseBytes32String = parseBytes32String;
 })();
 
 }).call(this)}).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":204}],177:[function(require,module,exports){
+},{"_process":207}],177:[function(require,module,exports){
 var {defaultAbiCoder} = require('ethers/utils/abi-coder');
 var {Interface} = require('ethers/utils/interface');
 var decodeTx = require('./decodeTransaction.js');
@@ -42689,7 +42691,7 @@ BlockHash.prototype._pad = function pad() {
   return res;
 };
 
-},{"./utils":195,"minimalistic-assert":202}],186:[function(require,module,exports){
+},{"./utils":195,"minimalistic-assert":205}],186:[function(require,module,exports){
 'use strict';
 
 var utils = require('./utils');
@@ -42738,7 +42740,7 @@ Hmac.prototype.digest = function digest(enc) {
   return this.outer.digest(enc);
 };
 
-},{"./utils":195,"minimalistic-assert":202}],187:[function(require,module,exports){
+},{"./utils":195,"minimalistic-assert":205}],187:[function(require,module,exports){
 'use strict';
 
 var utils = require('./utils');
@@ -43110,7 +43112,7 @@ SHA256.prototype._digest = function digest(enc) {
     return utils.split32(this.h, 'big');
 };
 
-},{"../common":185,"../utils":195,"./common":194,"minimalistic-assert":202}],192:[function(require,module,exports){
+},{"../common":185,"../utils":195,"./common":194,"minimalistic-assert":205}],192:[function(require,module,exports){
 'use strict';
 
 var utils = require('../utils');
@@ -43479,7 +43481,7 @@ function g1_512_lo(xh, xl) {
   return r;
 }
 
-},{"../common":185,"../utils":195,"minimalistic-assert":202}],194:[function(require,module,exports){
+},{"../common":185,"../utils":195,"minimalistic-assert":205}],194:[function(require,module,exports){
 'use strict';
 
 var utils = require('../utils');
@@ -43810,7 +43812,7 @@ function shr64_lo(ah, al, num) {
 }
 exports.shr64_lo = shr64_lo;
 
-},{"inherits":198,"minimalistic-assert":202}],196:[function(require,module,exports){
+},{"inherits":198,"minimalistic-assert":205}],196:[function(require,module,exports){
 'use strict';
 
 var hash = require('hash.js');
@@ -43925,7 +43927,7 @@ HmacDRBG.prototype.generate = function generate(len, enc, add, addEnc) {
   return utils.encode(res, enc);
 };
 
-},{"hash.js":184,"minimalistic-assert":202,"minimalistic-crypto-utils":203}],197:[function(require,module,exports){
+},{"hash.js":184,"minimalistic-assert":205,"minimalistic-crypto-utils":206}],197:[function(require,module,exports){
 /*! ieee754. BSD-3-Clause License. Feross Aboukhadijeh <https://feross.org/opensource> */
 exports.read = function (buffer, offset, isLE, mLen, nBytes) {
   var e, m
@@ -44714,7 +44716,117 @@ module.exports = function isBuffer (obj) {
 })();
 
 }).call(this)}).call(this,require('_process'),typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"_process":204}],201:[function(require,module,exports){
+},{"_process":207}],201:[function(require,module,exports){
+module.exports = {
+  space: '',
+  cycles: false,
+  replacer: (k, v) => v,
+  stringify: JSON.stringify
+}
+
+},{}],202:[function(require,module,exports){
+'use strict'
+
+const DEFAULTS = require('./defaults')
+const isFunction = require('./util').isFunction
+const isBoolean = require('./util').isBoolean
+const isObject = require('./util').isObject
+const isArray = require('./util').isArray
+const isRegex = require('./util').isRegex
+const assign = require('./util').assign
+const keys = require('./util').keys
+
+function serialize (obj) {
+  if (obj === null || obj === undefined) return obj
+  if (isRegex(obj)) return obj.toString()
+  return obj.toJSON ? obj.toJSON() : obj
+}
+
+function stringifyDeterministic (obj, opts) {
+  opts = opts || assign({}, DEFAULTS)
+
+  if (isFunction(opts)) opts = { compare: opts }
+
+  const space = opts.space || DEFAULTS.space
+  const cycles = isBoolean(opts.cycles) ? opts.cycles : DEFAULTS.cycles
+  const replacer = opts.replacer || DEFAULTS.replacer
+  const stringify = opts.stringify || DEFAULTS.stringify
+
+  const compare = opts.compare && (function (f) {
+    return function (node) {
+      return function (a, b) {
+        const aobj = { key: a, value: node[a] }
+        const bobj = { key: b, value: node[b] }
+        return f(aobj, bobj)
+      }
+    }
+  })(opts.compare)
+
+  // Detect circular structure in obj and raise error efficiently.
+  if (!cycles) stringify(obj)
+
+  const seen = []
+
+  return (function _deterministic (parent, key, node, level) {
+    const indent = space ? ('\n' + new Array(level + 1).join(space)) : ''
+    const colonSeparator = space ? ': ' : ':'
+
+    node = serialize(node)
+    node = replacer.call(parent, key, node)
+
+    if (node === undefined) return
+
+    if (!isObject(node) || node === null) return stringify(node)
+
+    if (isArray(node)) {
+      const out = []
+      for (let i = 0; i < node.length; i++) {
+        const item = _deterministic(node, i, node[i], level + 1) || stringify(null)
+        out.push(indent + space + item)
+      }
+      return '[' + out.join(',') + indent + ']'
+    } else {
+      if (cycles) {
+        if (seen.indexOf(node) !== -1) {
+          return stringify('[Circular]')
+        } else {
+          seen.push(node)
+        }
+      }
+
+      const nodeKeys = keys(node).sort(compare && compare(node))
+      const out = []
+      for (let i = 0; i < nodeKeys.length; i++) {
+        const key = nodeKeys[i]
+        const value = _deterministic(node, key, node[key], level + 1)
+
+        if (!value) continue
+
+        const keyValue = stringify(key) + colonSeparator + value
+        out.push(indent + space + keyValue)
+      }
+      seen.splice(seen.indexOf(node), 1)
+      return '{' + out.join(',') + indent + '}'
+    }
+  })({ '': obj }, '', obj, 0)
+}
+
+module.exports = stringifyDeterministic
+
+},{"./defaults":201,"./util":203}],203:[function(require,module,exports){
+'use strict'
+
+module.exports = {
+  isArray: Array.isArray,
+  assign: Object.assign,
+  isObject: v => typeof v === 'object',
+  isFunction: v => typeof v === 'function',
+  isBoolean: v => typeof v === 'boolean',
+  isRegex: v => v instanceof RegExp,
+  keys: Object.keys
+}
+
+},{}],204:[function(require,module,exports){
 (function (global, factory) {
 	typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
 	typeof define === 'function' && define.amd ? define(factory) :
@@ -46453,7 +46565,7 @@ module.exports = function isBuffer (obj) {
 
 })));
 
-},{}],202:[function(require,module,exports){
+},{}],205:[function(require,module,exports){
 module.exports = assert;
 
 function assert(val, msg) {
@@ -46466,7 +46578,7 @@ assert.equal = function assertEqual(l, r, msg) {
     throw new Error(msg || ('Assertion failed: ' + l + ' != ' + r));
 };
 
-},{}],203:[function(require,module,exports){
+},{}],206:[function(require,module,exports){
 'use strict';
 
 var utils = exports;
@@ -46526,7 +46638,7 @@ utils.encode = function encode(arr, enc) {
     return arr;
 };
 
-},{}],204:[function(require,module,exports){
+},{}],207:[function(require,module,exports){
 // shim for using process in browser
 var process = module.exports = {};
 
@@ -46712,7 +46824,7 @@ process.chdir = function (dir) {
 };
 process.umask = function() { return 0; };
 
-},{}],205:[function(require,module,exports){
+},{}],208:[function(require,module,exports){
 (function (setImmediate){(function (){
 "use strict";
 
@@ -47204,7 +47316,7 @@ process.umask = function() { return 0; };
 })(this);
 
 }).call(this)}).call(this,require("timers").setImmediate)
-},{"timers":206}],206:[function(require,module,exports){
+},{"timers":209}],209:[function(require,module,exports){
 (function (setImmediate,clearImmediate){(function (){
 var nextTick = require('process/browser.js').nextTick;
 var apply = Function.prototype.apply;
@@ -47283,4 +47395,4 @@ exports.clearImmediate = typeof clearImmediate === "function" ? clearImmediate :
   delete immediateIds[id];
 };
 }).call(this)}).call(this,require("timers").setImmediate,require("timers").clearImmediate)
-},{"process/browser.js":204,"timers":206}]},{},[1]);
+},{"process/browser.js":207,"timers":209}]},{},[1]);
